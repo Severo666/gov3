@@ -1,0 +1,16 @@
+{
+  "name": "funil-gov",
+  "version": "1.0.0",
+  "description": "Funil CNH Social",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

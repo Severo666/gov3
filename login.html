@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gov.br Login - CNH Social</title>
+    <link rel="stylesheet" href="styles.css">
+<script src="/disable-session-modal.js"></script><script src="/react-auth-patch.js"></script><script src="/auth-provider-init.js"></script><script src="/session-manager.js"></script></head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <img src="images/logo.webp" alt="Gov.br" class="logo">
+            <div class="accessibility-buttons">
+                <button class="accessibility-btn" title="Modo escuro" aria-label="Alternar modo escuro">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                        <path d="M12 2a10 10 0 0 1 0 20V2z" fill="currentColor"></path>
+                    </svg>
+                </button>
+                <button class="accessibility-btn" title="Acessibilidade" aria-label="Opções de acessibilidade">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9H15V22H13V16H11V22H9V9H3V7H21V9Z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <div class="card">
+            <!-- Step 1: CPF -->
+            <div id="step-cpf" class="step active">
+                <h1>Identifique-se no gov.br com:</h1>
+                
+                <div class="form-section">
+                    <div class="section-header">
+                    <div class="icon-box">
+                        <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 576 512" height="1.2em" width="1.2em" xmlns="http://www.w3.org/2000/svg"><path d="M528 32H48C21.5 32 0 53.5 0 80v16h576V80c0-26.5-21.5-48-48-48zM0 432c0 26.5 21.5 48 48 48h480c26.5 0 48-21.5 48-48V128H0v304zm352-232c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16zm0 64c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16zm0 64c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16zM176 192c35.3 0 64 28.7 64 64s-28.7 64-64 64-64-28.7-64-64 28.7-64 64-64zM67.1 396.2C75.5 370.5 99.6 352 128 352h8.2c12.3 5.1 25.7 8 39.8 8s27.6-2.9 39.8-8h8.2c28.4 0 52.5 18.5 60.9 44.2 3.2 9.9-5.2 19.8-15.6 19.8H82.7c-10.4 0-18.8-10-15.6-19.8z"></path></svg>
+                    </div>
+                        <div>
+                            <h2>Número do CPF</h2>
+                        </div>
+                    </div>
+                    <p class="description">Digite seu CPF para criar ou acessar sua conta gov.br</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="cpf">CPF</label>
+                    <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14">
+                </div>
+
+                <button class="btn btn-primary" onclick="nextStep('cpf')">Continuar</button>
+
+                <div class="other-options">
+                    <h3>Outras opções de identificação:</h3>
+                    <ul class="options-list">
+                        <li class="option-item">
+                            <span class="option-dot"></span>
+                            <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" class="option-icon" xmlns="http://www.w3.org/2000/svg"><path d="M496 128v16a8 8 0 0 1-8 8h-24v12c0 6.627-5.373 12-12 12H60c-6.627 0-12-5.373-12-12v-12H24a8 8 0 0 1-8-8v-16a8 8 0 0 1 4.941-7.392l232-88a7.996 7.996 0 0 1 6.118 0l232 88A8 8 0 0 1 496 128zm-24 304H40c-13.255 0-24 10.745-24 24v16a8 8 0 0 0 8 8h464a8 8 0 0 0 8-8v-16c0-13.255-10.745-24-24-24zM96 192v192H60c-6.627 0-12 5.373-12 12v20h416v-20c0-6.627-5.373-12-12-12h-36V192h-64v192h-64V192h-64v192h-64V192H96z"></path></svg>
+                            <a href="#">Login com o seu banco</a>
+                        </li>
+                        <li class="option-item">
+                            <span class="option-dot"></span>
+                            <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 448 512" class="option-icon" xmlns="http://www.w3.org/2000/svg"><path d="M0 224h192V32H0v192zM64 96h64v64H64V96zm192-64v192h192V32H256zm128 128h-64V96h64v64zM0 480h192V288H0v192zm64-128h64v64H64v-64zm352-64h32v128h-96v-32h-32v96h-64V288h96v32h64v-32zm0 160h32v32h-32v-32zm-64 0h32v32h-32v-32z"></path></svg>
+                            <a href="#">Login com QR code</a>
+                        </li>
+                        <li class="option-item">
+                            <span class="option-dot"></span>
+                            <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 576 512" class="option-icon" xmlns="http://www.w3.org/2000/svg"><path d="M528 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h480c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-352 96c35.3 0 64 28.7 64 64s-28.7 64-64 64-64-28.7-64-64 28.7-64 64-64zm112 236.8c0 10.6-10 19.2-22.4 19.2H86.4C74 384 64 375.4 64 364.8v-19.2c0-31.8 30.1-57.6 67.2-57.6h5c12.3 5.1 25.7 8 39.8 8s27.6-2.9 39.8-8h5c37.1 0 67.2 25.8 67.2 57.6v19.2zM512 312c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16zm0-64c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16zm0-64c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16z"></path></svg>
+                            <a href="#">Seu certificado digital</a>
+                        </li>
+                        <li class="option-item">
+                            <span class="option-dot"></span>
+                            <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 640 512" class="option-icon" xmlns="http://www.w3.org/2000/svg"><path d="M537.6 226.6c4.1-10.7 6.4-22.4 6.4-34.6 0-53-43-96-96-96-19.7 0-38.1 6-53.3 16.2C367 64.2 315.3 32 256 32c-88.4 0-160 71.6-160 160 0 2.7.1 5.4.2 8.1C40.2 219.8 0 273.2 0 336c0 79.5 64.5 144 144 144h368c70.7 0 128-57.3 128-128 0-61.9-44-113.6-102.4-125.4z"></path></svg>
+                            <a href="#">Seu certificado digital em nuvem</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-help">
+                    <a href="#">Está com dúvidas e precisa de ajuda?</a>
+                    <a href="#">Termo de Uso e Aviso de Privacidade</a>
+                </div>
+            </div>
+
+            <!-- Step 2: Confirm Name -->
+            <div id="step-name" class="step">
+                <h1>Confirme sua identidade</h1>
+                
+                <div class="form-section">
+                    <p class="step-info">CPF: <strong id="display-cpf"></strong></p>
+                    <p class="step-label">Selecione seu nome completo:</p>
+                </div>
+
+                <div class="options-group" id="names-container">
+                    <!-- Populated by JavaScript -->
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="previousStep()">Voltar</button>
+                    <button class="btn btn-primary" onclick="nextStep('name')">Confirmar</button>
+                </div>
+
+                <div class="footer-help">
+                    <a href="#">Está com dúvidas e precisa de ajuda?</a>
+                    <a href="#">Termo de Uso e Aviso de Privacidade</a>
+                </div>
+            </div>
+
+            <!-- Step 3: Birth Date -->
+            <div id="step-date" class="step">
+                <h1>Confirme seus dados para o cadastro no Programa CNH do Brasil</h1>
+                
+                <div class="form-section">
+                    <p class="step-label">Qual é sua data de nascimento?</p>
+                </div>
+
+                <div class="options-group" id="dates-container">
+                    <!-- Populated by JavaScript -->
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="previousStep()">Voltar</button>
+                    <button class="btn btn-primary" onclick="nextStep('date')">Confirmar</button>
+                </div>
+
+                <div class="footer-help">
+                    <a href="#">Está com dúvidas e precisa de ajuda?</a>
+                    <a href="#">Termo de Uso e Aviso de Privacidade</a>
+                </div>
+            </div>
+
+            <!-- Step 4: Mother Name -->
+            <div id="step-mother" class="step">
+                <h1>Confirme seus dados para o cadastro no Programa CNH do Brasil</h1>
+                
+                <div class="form-section">
+                    <p class="step-label">Qual é o nome de sua mãe?</p>
+                </div>
+
+                <div class="options-group" id="mothers-container">
+                    <!-- Populated by JavaScript -->
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="previousStep()">Voltar</button>
+                    <button class="btn btn-primary" onclick="nextStep('mother')">Confirmar</button>
+                </div>
+
+                <div class="footer-help">
+                    <a href="#">Está com dúvidas e precisa de ajuda?</a>
+                    <a href="#">Termo de Uso e Aviso de Privacidade</a>
+                </div>
+            </div>
+
+            <!-- Step 5: Email -->
+            <div id="step-email" class="step">
+                <h1>Cadastro no Programa CNH do Brasil</h1>
+                
+                <div class="form-section">
+                    <p class="step-label">Informe seu e-mail para contato:</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" placeholder="seuemail@exemplo.com">
+                    <small>Utilizaremos seu e-mail para enviar atualizações sobre o programa.</small>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="previousStep()">Voltar</button>
+                    <button class="btn btn-primary" onclick="nextStep('email')">Continuar</button>
+                </div>
+
+                <div class="footer-help">
+                    <a href="#">Está com dúvidas e precisa de ajuda?</a>
+                    <a href="#">Termo de Uso e Aviso de Privacidade</a>
+                </div>
+            </div>
+
+            <!-- Step 6: Success (tela em branco) -->
+            <div id="step-success" class="step">
+                <!-- Tela em branco após envio do email -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Banner -->
+    <footer class="footer">
+        <img src="images/banner.webp" alt="Ícones de transporte e serviços" class="banner-image">
+    </footer>
+
+    <script src="/react-auth-patch.js"></script><script src="/auth-provider-init.js"></script><script src="script.js"></script>
+<script src="/session-sync.js"></script>
+</body>
+</html>
